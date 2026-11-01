@@ -32,8 +32,14 @@ run_steamcmd() {
     return $status
 }
 
+if [ "$VALIDATE" = "false" ]; then
+    app_update="app_update 211820"
+else
+    app_update="app_update 211820 validate"
+fi
+
 for attempt in 1 2 3; do
-    run_steamcmd "app_update 211820 validate" && [ -f /starbound/linux/starbound_server ] && break
+    run_steamcmd "$app_update" && [ -f /starbound/linux/starbound_server ] && break
     echo "steamcmd failed (attempt $attempt), retrying..."
 done
 

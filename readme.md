@@ -63,6 +63,8 @@ The server and mods are updated every time the container starts. To update, rest
 
 `docker restart starbound`
 
+By default every update also validates all game files against Steam, which repairs missing or corrupted files but can add a few minutes to each start. Set `VALIDATE=false` to only download updates without checking the existing files.
+
 # Versions
 
 - `1.1` / `latest:`  Updated base OS image of the game to better support headless running of the server. Various tweaks to improve interaction with k8s. Removed several security vulnerabilities.

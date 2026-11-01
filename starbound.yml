@@ -11,5 +11,6 @@ services:
       - STEAM_PASSWORD=password
       # Workshop ids separated by spaces
       - MOD_IDS=
+      # - VALIDATE=true
     stop_grace_period: 1m
     restart: unless-stopped
